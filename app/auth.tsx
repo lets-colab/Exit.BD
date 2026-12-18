@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
-  Pressable,
+  TouchableOpacity,
   Text,
   TextInput,
   View,
@@ -67,14 +67,14 @@ export default function AuthScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-background">
+    <SafeAreaView nativeID="auth-screen" className="flex-1 bg-background">
       <KeyboardAvoidingView
         className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <View className="flex-1 justify-center px-6 py-10">
           <View className="mx-auto w-full max-w-md">
-            <Text className="text-sm font-semibold uppercase tracking-[3px] text-primary">
+            <Text nativeID="auth-brand" className="text-sm font-semibold uppercase tracking-[3px] text-foreground">
               LAST BENCH
             </Text>
             <Text className="mt-3 text-4xl font-bold leading-tight text-foreground">
@@ -91,12 +91,13 @@ export default function AuthScreen() {
                 <View>
                   <Text className="mb-2 text-sm font-medium text-foreground">Full name</Text>
                   <TextInput
+                    accessibilityLabel="Full name"
                     value={name}
                     onChangeText={setName}
                     autoComplete="name"
                     placeholder="Your name"
                     placeholderTextColor="#6B6F76"
-                    className="h-14 rounded-2xl border border-border bg-card px-4 text-base text-foreground"
+                    className="h-14 rounded-2xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted"
                   />
                 </View>
               )}
@@ -104,6 +105,7 @@ export default function AuthScreen() {
               <View>
                 <Text className="mb-2 text-sm font-medium text-foreground">Email</Text>
                 <TextInput
+                  accessibilityLabel="Email"
                   value={email}
                   onChangeText={setEmail}
                   autoCapitalize="none"
@@ -112,13 +114,14 @@ export default function AuthScreen() {
                   autoComplete="email"
                   placeholder="you@example.com"
                   placeholderTextColor="#6B6F76"
-                  className="h-14 rounded-2xl border border-border bg-card px-4 text-base text-foreground"
+                  className="h-14 rounded-2xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted"
                 />
               </View>
 
               <View>
                 <Text className="mb-2 text-sm font-medium text-foreground">Password</Text>
                 <TextInput
+                  accessibilityLabel="Password"
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry
@@ -126,13 +129,13 @@ export default function AuthScreen() {
                   autoComplete={mode === "sign-in" ? "current-password" : "new-password"}
                   placeholder="At least 6 characters"
                   placeholderTextColor="#6B6F76"
-                  className="h-14 rounded-2xl border border-border bg-card px-4 text-base text-foreground"
+                  className="h-14 rounded-2xl border border-border bg-card px-4 text-base text-foreground placeholder:text-muted"
                 />
               </View>
             </View>
 
             {error && (
-              <View className="mt-4 rounded-xl border border-error/30 bg-error/10 px-4 py-3">
+              <View accessibilityRole="alert" accessibilityLiveRegion="polite" className="mt-4 rounded-xl border border-error/30 bg-error/10 px-4 py-3">
                 <Text className="text-sm leading-5 text-error">{error}</Text>
               </View>
             )}
@@ -143,7 +146,10 @@ export default function AuthScreen() {
               </View>
             )}
 
-            <Pressable
+            <TouchableOpacity
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: busy, busy }}
               onPress={submit}
               disabled={busy}
               className={`mt-6 h-14 items-center justify-center rounded-2xl bg-primary ${busy ? "opacity-60" : ""}`}
@@ -151,9 +157,12 @@ export default function AuthScreen() {
               <Text className="text-base font-bold text-primary-foreground">
                 {busy ? "Please wait..." : mode === "sign-in" ? "Sign in" : "Create account"}
               </Text>
-            </Pressable>
+            </TouchableOpacity>
 
-            <Pressable
+            <TouchableOpacity
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: busy }}
               onPress={() => {
                 setMode(mode === "sign-in" ? "create" : "sign-in");
                 setError(null);
@@ -167,7 +176,7 @@ export default function AuthScreen() {
                   ? "New to Last Bench? Create an account"
                   : "Already have an account? Sign in"}
               </Text>
-            </Pressable>
+            </TouchableOpacity>
           </View>
         </View>
       </KeyboardAvoidingView>

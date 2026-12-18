@@ -106,7 +106,7 @@ button,summary,a{-webkit-tap-highlight-color:transparent}
 .gate-colab .enter{color:#2d7cff}
 .intelligence-wrap{margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.085)}
 .intelligence-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}
-.intelligence-head h3{margin:0;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em}
+.intelligence-head h2{margin:0;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em}
 .intelligence-head p{margin:0;max-width:560px;color:#76837b;font-size:11px;line-height:1.6;text-align:right}
 .intelligence{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .intel{
@@ -151,77 +151,71 @@ button,summary,a{-webkit-tap-highlight-color:transparent}
 }
 </style>
 <script src="company-routes.js" defer></script>
+<link rel="stylesheet" href="public-navigation.css">
+<script src="site-guide.js" defer></script>
+<link rel="stylesheet" href="atrium.css">
 </head>
 <body>
+<a class="lb-skip" href="#paths">Skip to your choices</a>
 <main class="shell">
   <header class="topbar">
     <img class="logo" src="assets/logo-full.png" alt="Last Bench">
-    <span class="system-line">MULTIPLE ENTRY POINTS · ONE FORWARD MOTION</span>
+    <nav class="lb-nav" aria-label="Primary navigation">
+      <a href="#paths">Choose your path</a>
+      <a href="explore/">Explore</a>
+      <a href="https://erfanuddin.lastbenchbd.com/" rel="noopener noreferrer" referrerpolicy="no-referrer">People</a>
+      <a href="work/">Work</a>
+      <a href="app/auth/" aria-label="Sign in to your student journey">Sign in</a>
+    </nav>
   </header>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="eyebrow">START WHERE YOU ARE</div>
-    <h1 id="hero-title">One starting point.<br><span>Many possible futures.</span></h1>
-    <p><strong style="color:#dce5df">Choose the gate. Enter the journey.</strong> Malaysia opens the Student Mobility route. CLASS[Λ] is where you learn to build through practical proof. co.lab is where ventures build and get accelerated. The long-term founder outcome is one capable person able to build, launch and operate a one-person AI-powered business.</p>
-    <span class="thesis">Opportunity should compound, not reset.</span>
+  <section class="hero arrival" aria-labelledby="hero-title">
+    <div class="arrival-copy">
+      <h1 id="hero-title">ONE STARTING POINT.<br><span>MANY POSSIBLE FUTURES.</span></h1>
+      <p class="arrival-promise">From where you are. To what you can build.</p>
+      <a class="arrival-choice" href="#paths">Choose your path <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="atrium">
+      <div class="atrium-camera" role="img" aria-label="Kuala Lumpur skyline to the left of the central CLASS laboratory, with a white-glass business laboratory on the right.">
+        <div class="atrium-layer atrium-city"></div>
+        <div class="atrium-layer atrium-door"></div>
+        <div class="atrium-layer atrium-glass"></div>
+        <div class="atrium-layer atrium-floor"></div>
+      </div>
+      <nav class="atrium-doors" aria-label="Doors in the atrium">
+        <a class="door door-study" href="malaysia/"><b>Study &amp; Move</b><span>Malaysia · Student Mobility <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="door door-class" href="class-a/"><b>CLASS[Λ]</b><span>Human Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="door door-colab" href="co-lab/"><b>co.lab</b><span>Business Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </nav>
+    </div>
+    <div class="arrival-controls">
+      <button type="button" data-skip-motion aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>Skip motion</button>
+      <button type="button" data-route-sound aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Route sound</button>
+    </div>
   </section>
 
-  <div class="section-kicker">Public entry gates</div>
-  <section class="gates" aria-label="Last Bench public entry gates">
-    <a class="gate gate-malaysia" id="studentPath" href="malaysia/">
-      <div class="gate-top">
-        <span class="gate-num">01 · EDUCATION & MOBILITY</span>
-        <span class="live-dot">Current market</span>
-      </div>
-      <div>
-        <p class="gate-label">Malaysia · Student Mobility</p>
-        <h2>Study. Move. Arrive.</h2>
-        <p>A focused Bangladesh → Malaysia journey for education decisions, applications, preparation, arrival and continuity after the flight lands.</p>
-      </div>
-      <div class="route">
-        <span class="stages">Discover → Match → Apply → Secure → Prepare → Arrive</span>
-        <span class="enter">ENTER JOURNEY →</span>
-      </div>
+  <nav class="gates" id="paths" tabindex="-1" aria-label="Choose your path">
+    <a class="gate gate-malaysia" id="studentPath" href="malaysia/" title="Malaysia · Student Mobility">
+      <span class="gate-name">Study &amp; Move</span>
+      <span class="gate-purpose">Study in Malaysia</span>
+      <span class="gate-arrow" aria-hidden="true">→</span>
     </a>
-
-    <a class="gate gate-class" href="class-a/">
-      <div class="gate-top">
-        <span class="gate-num">02 · CLASS[Λ] · HUMAN LAB</span>
-        <span class="live-dot">Proof-led</span>
-      </div>
-      <div>
-        <p class="gate-label">Learn to Build</p>
-        <h2>Build skills. Ship proof.</h2>
-        <p>Enter the CLASS[Λ] Human Lab: AI Driver → Builder → Creator → Operator → Founder, learning by producing visible work instead of passive attendance.</p>
-      </div>
-      <div class="route">
-        <span class="stages">Command → Build → Create → Sell → Launch</span>
-        <span class="enter">ENTER CLASS[Λ] →</span>
-      </div>
+    <a class="gate gate-class" href="class-a/" title="Enter CLASS[Λ] — Learn to Build">
+      <span class="gate-name">CLASS[Λ]</span>
+      <span class="gate-purpose">Build AI skills</span>
+      <span class="gate-arrow" aria-hidden="true">→</span>
     </a>
-
-    <a class="gate gate-colab" href="https://co-lab-growth-os.lovable.app/" target="_blank" rel="noopener" aria-label="co.lab · BUSINESS LAB — enter the white gallery journey">
-      <div class="gate-top">
-        <span class="gate-num">03 · CO.LAB · BUSINESS LAB</span>
-        <span class="live-dot">White gallery</span>
-      </div>
-      <div>
-        <p class="gate-label">Build &amp; Get Accelerated</p>
-        <h2>Build. Launch. Accelerate.</h2>
-        <p>The co.lab Business Lab helps ventures and businesses move from build to market, systems and acceleration through its white-gallery Growth OS experience.</p>
-      </div>
-      <div class="route">
-        <span class="stages">Collaboration → Connection → Community</span>
-        <span class="enter">ENTER co.lab →</span>
-      </div>
+    <a class="gate gate-colab" href="co-lab/">
+      <span class="gate-name">co.lab</span>
+      <span class="gate-purpose">Build a business</span>
+      <span class="gate-arrow" aria-hidden="true">→</span>
     </a>
-  </section>
+  </nav>
 
   <section class="intelligence-wrap" aria-labelledby="intelligence-title">
     <div class="intelligence-head">
       <div>
-        <div class="section-kicker">Founder intelligence layer</div>
-        <h3 id="intelligence-title">The intelligence sits underneath the journeys.</h3>
+        <h2 id="intelligence-title">Founder intelligence layer</h2>
       </div>
       <p>Co.MPASS and Dr. X are not public service routes. They govern company evidence, context and founder decisions behind the operating system.</p>
     </div>
@@ -233,7 +227,7 @@ button,summary,a{-webkit-tap-highlight-color:transparent}
           <span class="intel-copy"><b>Co.MPASS</b><span>Business Dashboard · evidence → clarity → direction</span></span>
           <span class="lock">Founder access</span>
         </summary>
-        <div class="intel-body"><strong>Co.MPASS converges governed company evidence.</strong> The founder surface remains permissioned; public investor evidence, where used, must stay sanitized, verified and read-only.</div>
+        <div class="intel-body"><a href="co-lab/#compass">Read the public Co.MPASS overview →</a><br><strong>Co.MPASS converges governed company evidence.</strong> The founder surface remains permissioned; public investor evidence, where used, must stay sanitized, verified and read-only.</div>
       </details>
 
       <details class="intel">
@@ -249,13 +243,16 @@ button,summary,a{-webkit-tap-highlight-color:transparent}
 
   <div class="partner">
     <a href="app/">Track my student journey →</a>
+    <a href="/co-lab/growth-os/">Open co.lab Growth OS →</a>
     <a href="mailto:info@lastbenchbd.com?subject=Last%20Bench%20Partnership">Partner / institution? Start a conversation →</a>
   </div>
+  <p class="lb-purpose">Learn to build visible proof. Build &amp; Get Accelerated. The founder pathway supports a one-person AI-powered business; it does not guarantee commercial outcomes.</p>
 
   <footer class="footer">
     <span>Last Bench is the company · Education & Mobility is an operating/service domain · CLASS[Λ] and co.lab are independent entry points.</span>
     <span>Co.MPASS → Dr. X → decision → better operating evidence.</span>
   </footer>
 </main>
+<a class="lb-ask" href="explore/" data-site-guide><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>Ask Dr. X<svg class="lb-ask-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </body>
 </html>
