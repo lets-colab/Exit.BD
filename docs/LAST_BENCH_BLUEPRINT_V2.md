@@ -1,8 +1,8 @@
 # The Last Bench — Unified Product Blueprint v2
 
-**Status:** Working source of truth  
-**Updated:** 2026-09-06  
-**Canonical public domain:** `https://www.lastbenchbd.com`  
+**Status:** Working source of truth
+**Updated:** 2026-09-06
+**Canonical public domain:** `https://www.lastbenchbd.com`
 **Canonical repository:** `lets-colab/LastBenchBd`
 
 This document updates the June 2026 blueprint with the product, brand, design, and
@@ -115,7 +115,7 @@ and the Expo web product at `/app/`.
 
 ## 6. `[CLASS(Λ)]` — Talent Pathway
 
-**Pronunciation:** “Class Lambda”  
+**Pronunciation:** “Class Lambda”
 **Status:** Public offer and registration surfaces are **BUILT**; dates, intake, and
 delivery capacity still require human confirmation.
 
